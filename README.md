@@ -1,48 +1,178 @@
-# Research Paper: Numerical and Experimental Analysis of DrawDie Parameters for a Tapered Shell
+<div align="center">
 
-This repository contains the research paper titled "Numerical and Experimental Analysis of DrawDie Parameters for a Tapered Shell." 
-Publication</h4> 
-<h5>International Journal of Engineering Research & Technology (IJERT)
-ISSN: 2278-0181
-link: https://www.ijert.org/research/numerical-and-experimental-analysis-of-draw-die-parameters-for-a-tapered-shell-IJERTCONV9IS03108.pdf
+# Draw Die Parameters for a Tapered Shell
 
-  
-Published by, www.ijert.org
-NTASU - 2020 Conference Proceedings
-The paper investigates the effect of various draw die parameters on the manufacturing process of a tapered shell using numerical simulations and experimental validations.
+### Numerical and experimental analysis of draw bead position and sheet thickness in deep drawing
 
-## Abstract
-The abstract provides a concise summary of the research paper. It briefly outlines the objectives, methodology, key findings, and conclusions of the study.
+[![Paper](https://img.shields.io/badge/IJERT-Vol.%209%20Issue%203-b31b1b)](https://www.ijert.org/research/numerical-and-experimental-analysis-of-draw-die-parameters-for-a-tapered-shell-IJERTCONV9IS03108.pdf)
+![Conference](https://img.shields.io/badge/NTASU-2020-1f6feb)
+![Simulation](https://img.shields.io/badge/FEA-HyperForm%20%2B%20LS--DYNA-2ea44f)
+[![License](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-## Introduction
-The introduction section provides background information about the topic of investigation. It discusses the importance of manufacturing tapered shells and the challenges associated with the draw die parameters. It also outlines the research objectives and the significance of the study.
+[**Read the PDF**](numerical-and-experimental-analysis-of-draw-die-parameters-for-a-tapered-shell-IJERTCONV9IS03108.pdf) · [Results](#results) · [Experiment](#experimental-validation) · [Cite](#citation)
 
-## Literature Review
-The literature review section presents an overview of the existing literature and research related to the manufacturing of tapered shells and draw die parameters. It highlights the gaps in the current knowledge and identifies the research questions addressed in this paper.
+<img src="images/cup-finished.jpg" width="360" alt="Finished tapered cup, 0.85 mm sheet, drawn with a draw bead">
 
-## Methodology
-The methodology section describes the experimental setup and numerical simulations used in the study. It outlines the materials, tools, and equipment employed for the experiments. It also explains the numerical models, software packages, and simulation techniques utilized for the analysis.
+*Finished tapered cup: 0.85 mm sheet, drawn with a draw bead*
 
-## Results and Discussion
-The results and discussion section presents the findings of the study. It includes the analysis of experimental data and numerical simulations. The section provides graphs, tables, and figures to illustrate the results. The findings are then discussed in detail, focusing on the influence of different draw die parameters on the manufacturing process and the quality of the tapered shell.
-
-## Conclusion
-The conclusion section summarizes the main findings of the research and discusses their implications. It restates the research objectives and evaluates the extent to which they were achieved. The section also suggests future research directions and potential improvements in the methodology.
-
-## Repository Structure
-- `README.md`: The file you are currently reading, providing an overview of the repository.
-- `paper.pdf`: The full research paper in PDF format.
-
-## Usage
-Feel free to explore the research paper and its associated files. The paper can be accessed by opening the `paper.pdf` file. If code or scripts are available in the `code/` folder, you may use them to replicate the numerical simulations or perform further analysis.
-
-## License
-Indicate the license under which the research paper and associated code, if applicable, are released. For example, you can choose an open-source license like MIT or specify that the content is proprietary and not for redistribution.
-
-<h1>Authors</h1>
-<h4>Pruthvi Omkar Geedh</h4>
-
-## Contact Information
-geedhpruthvi@gmail.com
+</div>
 
 ---
+
+## Overview
+
+Tapered shells tend to **wrinkle** across the wall during deep drawing, and restraining the material too much makes them **thin and crack**. This work studies a **rectangular draw bead** on the die surface to control material flow, using finite element simulation and physical press trials.
+
+**Key findings**
+
+- A bead position of **33 mm** from the end radius of the die cavity was selected as optimal.
+- **0.85 mm** sheet with the draw bead gave the best result: a finished cup without wrinkles.
+- **0.6 mm** sheet failed even with the bead.
+- The paper reports close agreement between simulation and experiment.
+
+```mermaid
+flowchart LR
+    A[Die and bead design] --> B[Pre-processing<br/>HyperForm]
+    B --> C[Forming simulation<br/>LS-DYNA]
+    C --> D[Bead position study<br/>31 to 35 mm]
+    D --> E[Die manufacture]
+    E --> F[Press trials<br/>100 ton]
+    F --> G[Compare and validate]
+```
+
+## Setup
+
+<div align="center">
+<img src="images/drawbead-schematic.png" width="380" alt="Schematic showing punch, die, blank, blank holder and draw bead">
+<img src="images/drawbead-geometry.png" width="420" alt="Draw bead geometry: 4 mm depth, 1 mm radii">
+</div>
+
+<table>
+<tr><th>Tooling and process</th><th>Draw bead (rectangular)</th><th>Material (SS 202)</th></tr>
+<tr valign="top">
+<td>
+
+| Parameter | Value |
+|---|---|
+| Punch diameter | 120 mm |
+| Die diameter | 122.7 mm |
+| Cup height | 130 mm |
+| Taper angle | 14° |
+| Blank diameter | 330.2 mm |
+| Sheet thickness | 0.6, 0.75, 0.85 mm |
+| Friction coefficient | 0.25 |
+| Holding pressure | 1000 psi |
+
+</td>
+<td>
+
+| Parameter | Value |
+|---|---|
+| Depth | 4 mm |
+| Entrance radius | 1 mm |
+| Groove radius | 1 mm |
+| Entrance angle | 2° |
+| Groove angle | 2° |
+
+</td>
+<td>
+
+| Property | Value |
+|---|---|
+| Yield strength | 275 MPa |
+| Tensile strength | 515 MPa |
+| Elastic modulus | 207 GPa |
+| Poisson's ratio | 0.27 to 0.30 |
+
+</td>
+</tr>
+</table>
+
+## Results
+
+### Draw bead position
+
+The bead was simulated at 31 to 35 mm in 1 mm steps, tracking effective strain, von Mises stress and thickness.
+
+<div align="center">
+<img src="images/bead-position-study.png" width="560" alt="Strain, stress and thickness plotted against draw bead position">
+</div>
+
+### Without vs. with draw bead (0.6 mm sheet)
+
+| | Without draw bead | With draw bead |
+|:-:|:-:|:-:|
+| **Forming limit diagram** | <img src="images/fld-without-bead.png" width="400" alt="FLD without draw bead"> | <img src="images/fld-with-bead.png" width="400" alt="FLD with draw bead"> |
+| **Thickness reduction** | <img src="images/thinning-without-bead.png" width="400" alt="Thickness reduction without draw bead"> | <img src="images/thinning-with-bead.png" width="400" alt="Thickness reduction with draw bead"> |
+| **Outcome** | No failure zone, but heavy wrinkling | Severe thinning and failure |
+
+### Effect of thickness (with draw bead)
+
+| Sheet thickness | Thickness reduction | FLD result |
+|:-:|:-:|:-:|
+| 0.6 mm | 70 to 75 % | ❌ Failure |
+| 0.75 mm | 58 to 62 % | ⚠️ Marginally safe |
+| 0.85 mm | 48 to 50 % | ✅ Marginally safe / safe |
+
+## Experimental validation
+
+A cast iron die set was designed, manufactured and mounted on a **100 ton hydraulic press** (ram speed 20 mm/s). Cups were drawn with and without the bead at all three thicknesses.
+
+<div align="center">
+<img src="images/hydraulic-press.jpg" height="380" alt="100 ton hydraulic press">
+<img src="images/die-setup.jpg" height="380" alt="Draw die mounted on the press">
+</div>
+
+<div align="center">
+<img src="images/cup-semi-finished.jpg" height="300" alt="Semi-finished cup, 0.85 mm with draw bead">
+<img src="images/cup-finished.jpg" height="300" alt="Finished cup, 0.85 mm with draw bead">
+
+*Semi-finished (left) and finished (right) cups, 0.85 mm with draw bead*
+</div>
+
+### Numerical vs. experimental
+
+<div align="center">
+<img src="images/numerical-vs-experimental.png" width="560" alt="Numerical and practical results plotted against sheet thickness">
+</div>
+
+## Future work
+
+Vary the taper angle of the component: the more tapered the shell, the more wrinkling is observed.
+
+## Repository structure
+
+```text
+.
+├── README.md
+├── LICENSE
+├── images/        # figures from the paper
+└── numerical-and-experimental-analysis-of-draw-die-parameters-for-a-tapered-shell-IJERTCONV9IS03108.pdf
+```
+
+## Authors
+
+**Pruthvi Omkar Geedh**, Tanmay Churi, Mufaddal Kagalwala, Darshan Palav, Prof. Sanjay Lohar
+<br>Department of Mechanical Engineering, Vidyavardhini's College of Engineering and Technology, Vasai, India
+
+📫 geedhpruthvi@gmail.com
+
+## Citation
+
+```bibtex
+@article{geedh2021drawdie,
+  title   = {Numerical and Experimental Analysis of Draw Die Parameters for a Tapered Shell},
+  author  = {Geedh, Pruthvi and Churi, Tanmay and Kagalwala, Mufaddal and Palav, Darshan and Lohar, Sanjay},
+  journal = {International Journal of Engineering Research \& Technology (IJERT)},
+  volume  = {9},
+  number  = {3},
+  pages   = {533--538},
+  year    = {2021},
+  issn    = {2278-0181},
+  note    = {NTASU 2020 Conference Proceedings, Special Issue}
+}
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
